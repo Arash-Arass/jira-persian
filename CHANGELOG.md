@@ -15,6 +15,7 @@
   to every user, whatever their language (off by default). Users who are not Persian get the dates only; relative times
   and other texts stay in their language.
 - Jalali dates are shown in the right order on left-to-right pages.
+- The Persian date-format hint keeps the spaces around its example: «از قالب تاریخ (مثلاً ۲۵ مهر ۱۴۰۵) استفاده کنید».
 
 ## 1.2.0 — free & open source
 - The app is now free and open source under the MIT license.

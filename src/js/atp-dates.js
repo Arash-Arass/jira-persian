@@ -815,7 +815,8 @@
         var r = persianDuration(v);
         if (r === v) { r = persianDates(v); }
         if (/[dMy]{1,4}\/[dMy]{1,4}\/[dMy]{1,4}/.test(r)) {                 /* "(d/MMM/yy)" hints beside date fields */
-            r = r.replace(/\(?\s*d{1,2}\/M{1,4}\/y{2,4}(?:\s+h{1,2}:mm\s*a)?\s*\)?/g, function (m) { return '(مثلاً ' + faNum(25) + ' مهر ' + faNum(1405) + ')'; });
+            /* "(d/MMM/yy)" or a bare "d/MMM/yyyy": only spaces inside brackets are taken, so the words around keep theirs */
+            r = r.replace(/\(\s*d{1,2}\/M{1,4}\/y{2,4}(?:\s+h{1,2}:mm\s*a)?\s*\)|d{1,2}\/M{1,4}\/y{2,4}(?:\s+h{1,2}:mm\s*a)?/g, function (m) { return '(مثلاً ' + faNum(25) + ' مهر ' + faNum(1405) + ')'; });
         }
         if (RX_EN_DUR.test(r)) {                                          /* "1 day, 2 hours" */
             RX_EN_DUR.lastIndex = 0;
